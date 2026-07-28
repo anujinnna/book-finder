@@ -2,30 +2,75 @@
   --text: #6b6375;
   --text-h: #08060d;
   --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --danger: #d92d20;
-  --danger-bg: rgba(217, 45, 32, 0.08);
-  --danger-border: rgba(217, 45, 32, 0.35);
 
+  /* Surfaces */
   --page-bg: #f4f4f6;
   --card-bg: #ffffff;
   --input-bg: #fafafb;
   --gallery-bg: #f7f7f9;
+  --code-bg: #f4f3ec;
   --card-shadow:
     rgba(16, 12, 24, 0.06) 0 24px 48px -12px, rgba(16, 12, 24, 0.04) 0 4px 12px;
+
+  /* Accent */
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --accent-gradient: linear-gradient(135deg, #b44bff, #8b2ce0);
+  --accent-glow: rgba(170, 59, 255, 0.32);
+  --accent-glow-strong: rgba(170, 59, 255, 0.42);
+
+  /* Danger */
+  --danger: #d92d20;
+  --danger-bg: rgba(217, 45, 32, 0.08);
+  --danger-border: rgba(217, 45, 32, 0.35);
+
+  /* Shape & type */
   --pill: 999px;
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --serif:
+    "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+    "Times New Roman", serif;
+}
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia,
-    'Times New Roman', serif;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --border: #2e303a;
 
+    --page-bg: #101116;
+    --card-bg: #1b1c23;
+    --input-bg: #212229;
+    --gallery-bg: #17181e;
+    --code-bg: #1f2028;
+    --card-shadow:
+      rgba(0, 0, 0, 0.55) 0 24px 48px -12px, rgba(0, 0, 0, 0.35) 0 4px 12px;
+
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --accent-gradient: linear-gradient(135deg, #c084fc, #a855f7);
+    --accent-glow: rgba(192, 132, 252, 0.28);
+    --accent-glow-strong: rgba(192, 132, 252, 0.4);
+
+    --danger: #ff7b72;
+    --danger-bg: rgba(255, 123, 114, 0.1);
+    --danger-border: rgba(255, 123, 114, 0.35);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
-  color-scheme: light dark;
   color: var(--text);
+  color-scheme: light dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -36,35 +81,26 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --danger: #ff7b72;
-    --danger-bg: rgba(255, 123, 114, 0.1);
-    --danger-border: rgba(255, 123, 114, 0.35);
-
-    --page-bg: #101116;
-    --card-bg: #1b1c23;
-    --input-bg: #212229;
-    --gallery-bg: #17181e;
-    --card-shadow:
-      rgba(0, 0, 0, 0.55) 0 24px 48px -12px, rgba(0, 0, 0, 0.35) 0 4px 12px;
-  }
-}
-
 body {
   margin: 0;
   background: var(--page-bg);
 }
 
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
 ul {
-  list-style: none;
   margin: 0;
   padding: 0;
+  list-style: none;
 }

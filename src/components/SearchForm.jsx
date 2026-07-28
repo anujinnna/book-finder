@@ -59,6 +59,7 @@ function SearchForm({ compact = false, initialQuery = "" }) {
 
         <input
           className="search__input"
+          aria-label="Search books or authors"
           placeholder="Search books or authors"
           value={query}
           onChange={(e) => {
@@ -73,7 +74,7 @@ function SearchForm({ compact = false, initialQuery = "" }) {
 
       {invalid && (
         <p className="search__alert" role="alert">
-          Хайх утгаа оруулна уу
+          Please enter a search term
         </p>
       )}
 

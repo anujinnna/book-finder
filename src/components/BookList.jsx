@@ -8,10 +8,10 @@ function BookList({ books, query }) {
           🔍
         </span>
         <p className="results__empty-title">
-          {query ? `“${query}” олдсонгүй` : "Хайлт хийгээгүй байна"}
+          {query ? `“${query}” not found` : "No search yet"}
         </p>
         <p className="results__empty-hint">
-          Ном эсвэл зохиолчийн нэрийг өөр үгээр бичиж үзээрэй.
+          Try searching with a different title or author name.
         </p>
       </div>
     );
@@ -34,13 +34,13 @@ function BookList({ books, query }) {
             )}
           </div>
 
-          <div className="result-card__body">
+          <div>
             <p className="result-card__title">{book.title}</p>
             <p className="result-card__meta">
               {book.author_name ? (
                 <>
                   {book.author_name.join(", ")}
-                  {book.first_publish_year &&  `, ${book.first_publish_year}`}
+                  {book.first_publish_year && `, ${book.first_publish_year}`}
                 </>
               ) : (
                 <span>Author not found.</span>

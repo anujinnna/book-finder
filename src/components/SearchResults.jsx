@@ -19,20 +19,22 @@ export default function SearchResults({ books, loading, error, onSearch }) {
     <section className="results">
       <div className="results__head">
         <Link className="results__back" to="/">
-          <span aria-hidden="true">←</span> Буцах
+          <span aria-hidden="true">←</span> Back
         </Link>
         <h2 className="results__title">
-          {query ? `“${query}” — хайлтын үр дүн` : "Хайлтын үр дүн"}
+          {query ? `Search results for “${query}”` : "Search results"}
         </h2>
         {!loading && books.length > 0 && (
-          <span className="results__count">{books.length} ном</span>
+          <span className="results__count">
+            {books.length} {books.length === 1 ? "book" : "books"}
+          </span>
         )}
       </div>
 
       <SearchForm initialQuery={query} compact />
 
       {loading ? (
-        <ul className="results-grid" aria-label="Уншиж байна">
+        <ul className="results-grid" aria-label="Loading">
           {Array.from({ length: 10 }).map((_, i) => (
             <li key={i} className="skeleton-card">
               <span className="skeleton-card__thumb" />
@@ -47,7 +49,7 @@ export default function SearchResults({ books, loading, error, onSearch }) {
             !
           </span>
           <div>
-            <p className="results__error-title">Алдаа гарлаа</p>
+            <p className="results__error-title">Something went wrong</p>
             <p className="results__error-text">{error}</p>
           </div>
         </div>

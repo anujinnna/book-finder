@@ -15,7 +15,6 @@
   max-width: 1180px;
   margin: 0 auto;
   padding: 40px 24px 64px;
-  box-sizing: border-box;
 
   @media (max-width: 768px) {
     padding: 24px 16px 48px;
@@ -75,17 +74,17 @@
 }
 
 .hero__panel {
-  padding: 56px 48px;
+  padding: 40px 44px;
 
   @media (max-width: 768px) {
-    padding: 32px 22px;
+    padding: 28px 22px;
   }
 }
 
 .hero__title {
-  margin: 0 0 22px;
+  margin: 0 0 14px;
   font-family: var(--serif);
-  font-size: clamp(46px, 7vw, 86px);
+  font-size: clamp(40px, 5.5vw, 68px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -93,33 +92,10 @@
 }
 
 .hero__subtitle {
-  margin: 0 0 26px;
+  margin: 0 0 20px;
   max-width: 34ch;
   font-size: 17px;
   line-height: 1.5;
-}
-
-.hero__badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 22px;
-  margin: 0 0 30px;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 15px;
-  color: var(--text-h);
-}
-
-.badge__icon--ai {
-  color: var(--accent);
-}
-
-.badge__icon--star {
-  color: #f5b301;
 }
 
 /* Search */
@@ -163,7 +139,6 @@
   border: none;
   outline: none;
   background: transparent;
-  font: inherit;
   font-size: 16px;
   color: var(--text-h);
 }
@@ -178,12 +153,11 @@
   border: none;
   border-radius: var(--pill);
   cursor: pointer;
-  font: inherit;
   font-size: 16px;
   font-weight: 600;
   color: #fff;
-  background: linear-gradient(135deg, #b44bff, #8b2ce0);
-  box-shadow: 0 6px 16px rgba(170, 59, 255, 0.32);
+  background: var(--accent-gradient);
+  box-shadow: 0 6px 16px var(--accent-glow);
   transition:
     transform 0.2s,
     box-shadow 0.25s,
@@ -193,7 +167,7 @@
 .search__button:hover {
   transform: translateY(-2px);
   filter: brightness(1.07);
-  box-shadow: 0 10px 22px rgba(170, 59, 255, 0.42);
+  box-shadow: 0 10px 22px var(--accent-glow-strong);
 }
 
 .search__button:active {
@@ -246,7 +220,7 @@
 
 /* Genre chips  */
 .search__genres-label {
-  margin: 34px 0 16px;
+  margin: 24px 0 14px;
   font-size: 19px;
   font-weight: 500;
   color: var(--text-h);
@@ -264,7 +238,6 @@
   border-radius: var(--pill);
   background: transparent;
   cursor: pointer;
-  font: inherit;
   font-size: 15px;
   color: var(--text-h);
   transition:
@@ -290,7 +263,7 @@
   padding: 20px;
   background: var(--gallery-bg);
   border-left: 1px solid var(--border);
-  max-height: 760px;
+  max-height: 620px;
   overflow-y: auto;
   scrollbar-width: thin;
 
@@ -588,7 +561,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
   transition: transform 0.4s;
 }
 

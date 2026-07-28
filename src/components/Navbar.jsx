@@ -4,7 +4,7 @@ export default function Navbar() {
   return (
     <nav className="navbar">
       <Link className="navbar__brand" to="/">
-        <span className="navbar__logo">📚</span>
+        <span>📚</span>
         Book Finder
       </Link>
     </nav>
