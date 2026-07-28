@@ -1,19 +1,12 @@
-import { useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import SearchForm from "./SearchForm";
 import BookList from "./BookList";
+import useBookSearch from "../hooks/useBookSearch";
 
-export default function SearchResults({ books, loading, error, onSearch }) {
+export default function SearchResults() {
   const [searchParams] = useSearchParams();
   const query = searchParams.get("q") || "";
-  const lastQuery = useRef(null);
-
-  useEffect(() => {
-    if (query && lastQuery.current !== query) {
-      lastQuery.current = query;
-      onSearch(query);
-    }
-  }, [query, onSearch]);
+  const { books, loading, error } = useBookSearch(query);
 
   return (
     <section className="results">

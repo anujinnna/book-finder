@@ -419,6 +419,10 @@
   font-size: 15px;
 }
 
+.results__back--empty {
+  margin-top: 20px;
+}
+
 .results__error {
   display: flex;
   align-items: center;
